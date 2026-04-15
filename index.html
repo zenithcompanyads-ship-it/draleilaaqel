@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Leila Aqel | Harmonização Facial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--marsala:#7B2D42;--marsala-deep:#5E1F32;--marsala-light:#9B4560;--blush:#E8C4C4;--blush-soft:#F2DADA;--nude:#D4A89A;--cream:#FDF8F5;--cream-warm:#FAF0EB;--white:#fff;--text-dark:#3A2025;--text-body:#5C3D44;--text-muted:#8C6B72;--rose-gold:#B76E79;--bg-soft:#F9F1ED}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;color:var(--text-body);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
+.nav.scrolled{background:rgba(253,248,245,.95);backdrop-filter:blur(12px);padding:14px 48px;box-shadow:0 1px 20px rgba(123,45,66,.06)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--marsala);text-decoration:none;letter-spacing:.5px}
+.nav-logo span{font-family:'Pinyon Script',cursive;font-size:28px;font-weight:400;color:var(--rose-gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:13px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-body);text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:var(--marsala)}
+
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:linear-gradient(165deg,var(--cream) 0%,var(--cream-warm) 40%,var(--blush-soft) 100%);overflow:hidden}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(232,196,196,.4) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero-inner{max-width:1240px;width:100%;margin:0 auto;padding:120px 48px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
+.hero-tag{font-family:'Pinyon Script',cursive;font-size:28px;color:var(--rose-gold);margin-bottom:12px;display:block}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(38px,4.5vw,56px);font-weight:500;line-height:1.2;color:var(--text-dark);margin-bottom:24px}
+.hero-title em{font-style:italic;color:var(--marsala)}
+.hero-subtitle{font-family:'Lora',serif;font-size:16px;font-weight:400;font-style:italic;line-height:1.85;color:var(--text-muted);max-width:460px;margin-bottom:40px}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;padding:16px 44px;background:var(--marsala);color:var(--white);font-family:'Jost',sans-serif;font-weight:400;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;border-radius:50px;transition:all .4s;border:none;cursor:pointer}
+.hero-cta:hover{background:var(--marsala-deep);transform:translateY(-2px);box-shadow:0 12px 36px rgba(123,45,66,.25)}
+.hero-image-wrap{position:relative;display:flex;justify-content:center}
+.hero-img-container{position:relative;width:100%;max-width:440px}
+.hero-img-container img{width:100%;border-radius:200px 200px 24px 24px;object-fit:cover;box-shadow:0 24px 60px rgba(123,45,66,.12)}
+.hero-img-accent{position:absolute;top:-20px;right:-20px;width:120px;height:120px;border:2px solid var(--blush);border-radius:50%;opacity:.6;pointer-events:none}
+.hero-img-accent2{position:absolute;bottom:40px;left:-30px;width:80px;height:80px;background:var(--blush);border-radius:50%;opacity:.3;pointer-events:none}
+
+.sobre{padding:100px 48px;max-width:1240px;margin:0 auto}
+.sobre-grid{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
+.sobre-img-main{width:100%;border-radius:16px;box-shadow:0 20px 50px rgba(123,45,66,.1)}
+.sobre-img-badge{position:absolute;bottom:-24px;right:-16px;background:var(--marsala);color:var(--white);padding:20px 28px;border-radius:12px;font-family:'Playfair Display',serif;font-size:15px;font-weight:500;line-height:1.5;box-shadow:0 8px 24px rgba(123,45,66,.2)}
+.sobre-image-col{position:relative}
+.sobre-tag{font-family:'Pinyon Script',cursive;font-size:32px;color:var(--rose-gold);margin-bottom:8px}
+.sobre-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:500;color:var(--text-dark);margin-bottom:24px;line-height:1.25}
+.sobre-desc{font-family:'Lora',serif;font-size:15px;line-height:1.9;color:var(--text-body);margin-bottom:16px;font-weight:400}
+.sobre-stats{display:flex;gap:40px;margin-top:40px;padding-top:32px;border-top:1px solid var(--blush)}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:38px;font-weight:600;color:var(--marsala);line-height:1;margin-bottom:6px}
+.stat-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);font-weight:400}
+
+.servicos{background:var(--marsala);padding:100px 48px;position:relative;overflow:hidden}
+.servicos::before{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background:radial-gradient(ellipse at 80% 20%,rgba(155,69,96,.4) 0%,transparent 60%);pointer-events:none}
+.servicos-header{max-width:1240px;margin:0 auto 60px;position:relative;z-index:2}
+.servicos-tag{font-family:'Pinyon Script',cursive;font-size:32px;color:var(--blush);margin-bottom:8px}
+.servicos-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:500;color:var(--white);margin-bottom:12px}
+.servicos-subtitle{font-family:'Lora',serif;font-size:15px;font-style:italic;color:rgba(255,255,255,.55)}
+.servicos-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:2}
+.srv-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:40px 32px;backdrop-filter:blur(6px);transition:all .4s}
+.srv-card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px);border-color:rgba(232,196,196,.25)}
+.srv-icon{width:48px;height:48px;background:rgba(232,196,196,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.srv-icon svg{width:24px;height:24px;stroke:var(--blush);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.srv-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:var(--white);margin-bottom:12px}
+.srv-desc{font-size:14px;line-height:1.8;color:rgba(255,255,255,.5);font-weight:300}
+
+.reviews{background:var(--bg-soft);padding:100px 0;overflow:hidden}
+.reviews-header{text-align:center;padding:0 48px 56px}
+.reviews-tag{font-family:'Pinyon Script',cursive;font-size:32px;color:var(--rose-gold);margin-bottom:8px}
+.reviews-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:500;color:var(--text-dark);margin-bottom:8px}
+.reviews-google{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted);margin-top:8px}
+.reviews-google svg{width:18px;height:18px}
+.reviews-stars-summary{display:flex;justify-content:center;gap:3px;margin-top:6px}
+.reviews-stars-summary svg{width:18px;height:18px;fill:var(--marsala)}
+.reviews-track-wrap{overflow:hidden;width:100%}
+.reviews-track{display:flex;gap:20px;animation:slide 35s linear infinite;width:max-content;padding:0 20px}
+.reviews-track:hover{animation-play-state:paused}
+@keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.rev-card{flex-shrink:0;width:360px;background:var(--white);border-radius:16px;padding:32px;box-shadow:0 4px 20px rgba(123,45,66,.06);border:1px solid rgba(232,196,196,.3);transition:all .3s}
+.rev-card:hover{box-shadow:0 8px 30px rgba(123,45,66,.1);transform:translateY(-2px)}
+.rev-stars{display:flex;gap:3px;margin-bottom:18px}
+.rev-stars svg{width:15px;height:15px;fill:var(--marsala)}
+.rev-text{font-family:'Lora',serif;font-size:14px;font-style:italic;line-height:1.8;color:var(--text-body);margin-bottom:24px}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--marsala),var(--rose-gold));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--white);flex-shrink:0}
+.rev-name{font-family:'Jost',sans-serif;font-weight:500;font-size:14px;color:var(--text-dark)}
+.rev-source{font-size:11px;color:var(--text-muted);letter-spacing:.5px;margin-top:2px;display:flex;align-items:center;gap:4px}
+.rev-source svg{width:12px;height:12px}
+
+.faq{padding:100px 48px;max-width:820px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:56px}
+.faq-tag{font-family:'Pinyon Script',cursive;font-size:32px;color:var(--rose-gold);margin-bottom:8px}
+.faq-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:500;color:var(--text-dark)}
+.faq-item{border-bottom:1px solid var(--blush-soft)}
+.faq-q{width:100%;background:none;border:none;padding:26px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Playfair Display',serif;font-size:18px;font-weight:500;color:var(--text-dark);text-align:left;transition:color .3s;gap:16px}
+.faq-q:hover{color:var(--marsala)}
+.faq-plus{width:28px;height:28px;border:1.5px solid var(--blush);border-radius:50%;position:relative;flex-shrink:0;transition:all .3s}
+.faq-plus::before,.faq-plus::after{content:'';position:absolute;background:var(--marsala);transition:transform .3s}
+.faq-plus::before{width:12px;height:1.5px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.faq-plus::after{width:1.5px;height:12px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.faq-item.open .faq-plus{border-color:var(--marsala);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
+.faq-item.open .faq-a{max-height:280px;padding-bottom:26px}
+.faq-a p{font-family:'Lora',serif;font-size:14.5px;line-height:1.85;color:var(--text-muted)}
+
+.cta{background:linear-gradient(160deg,var(--cream-warm) 0%,var(--blush-soft) 50%,var(--blush) 100%);padding:120px 48px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:50%;left:50%;width:700px;height:700px;background:radial-gradient(circle,rgba(123,45,66,.05) 0%,transparent 60%);transform:translate(-50%,-50%);pointer-events:none}
+.cta-inner{position:relative;z-index:2}
+.cta-script{font-family:'Pinyon Script',cursive;font-size:36px;color:var(--marsala);margin-bottom:12px}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,42px);font-weight:500;color:var(--text-dark);max-width:560px;margin:0 auto 16px;line-height:1.3}
+.cta-sub{font-family:'Lora',serif;font-size:15px;font-style:italic;color:var(--text-muted);max-width:480px;margin:0 auto 44px;line-height:1.7}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;padding:18px 48px;background:var(--marsala);color:var(--white);font-family:'Jost',sans-serif;font-weight:400;font-size:14px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:50px;transition:all .4s}
+.cta-btn svg{width:20px;height:20px;fill:var(--white)}
+.cta-btn:hover{background:var(--marsala-deep);transform:translateY(-2px);box-shadow:0 12px 36px rgba(123,45,66,.25)}
+.cta-info{margin-top:48px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.cta-info-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted)}
+.cta-info-item svg{width:16px;height:16px;stroke:var(--marsala);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+footer{background:var(--marsala-deep);padding:40px 48px;text-align:center}
+footer p{font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.5px;font-weight:300}
+
+@media(max-width:968px){.nav-links{display:none}.hero-inner{grid-template-columns:1fr;gap:48px;text-align:center}.hero-text{order:2}.hero-image-wrap{order:1}.hero-subtitle{margin:0 auto 40px}.hero-img-accent,.hero-img-accent2{display:none}.sobre-grid{grid-template-columns:1fr;gap:48px}.sobre-image-col{order:-1;max-width:400px;margin:0 auto}.servicos-grid{grid-template-columns:1fr 1fr}.sobre-stats{justify-content:center}}
+@media(max-width:600px){.hero-inner{padding:100px 24px 60px}.sobre{padding:60px 24px}.servicos{padding:60px 24px}.servicos-grid{grid-template-columns:1fr}.faq{padding:60px 24px}.cta{padding:80px 24px}.sobre-stats{flex-direction:column;gap:20px}.rev-card{width:300px;padding:24px}.cta-info{flex-direction:column;align-items:center;gap:12px}.sobre-img-badge{position:relative;bottom:auto;right:auto;margin-top:16px;display:inline-block}.nav{padding:16px 24px}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo"><span>L</span> Dra. Leila Aqel</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Tratamentos</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#faq">Dúvidas</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-tag">Harmonização Facial</span>
+      <h1 class="hero-title">Realço sua beleza com <em>elegância</em> e sem exageros</h1>
+      <p class="hero-subtitle">Especialista em HOF e rejuvenescimento preventivo. Resultados naturais que valorizam a sua essência.</p>
+      <a href="https://wa.me/5555991422642" class="hero-cta" target="_blank">Agende sua avaliação</a>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-img-container">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAHuA0YDASIAAhEBAxEB/8QAHQABAAIDAQEBAQAAAAAAAAAAAAYHAwQFCAIBCf/EAFMQAAEEAgECAwUGAwUFBQUCDwEAAgMEBREGEiEHEzEUIkFRYRUyUnGRoQijgRYzQrHBNGJy0fAXJEOi4VOCkrLxJtIJJTY3RFRzdHWDk7TCw+L/xAAaAQEBAAMBAQAAAAAAAAAAAAAAAQMEBQIG/8QAPhEBAAICAQIDBQUEBgsBAAAAAAECAxEEITEFEkETUWFxkSIygaHRQlJiwRQjYoKx8AYVFiQzU5KissLhNP/aAAwDAQACEQMRAD8A9loiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiLRuZjEUr0FG5lKNe3YOoYJbDGSSH/daTs/0QbyKovBDxfl51Y5h9uVcdh63H8i2mybzyGyAukG3Fx0D7g/VWhTy+JuWjVqZOlYsCJsxiina54jd91+gd9J+B9Cg3UXNx+fwWQuvpUM3jbdqP78MFpj3t/NoOwq54v4q5HL/wARvI/C2XFVYqWIo+1R3GvcZJDqA6I9Nfzj+gQWwi0Jc3hosm3Fy5egy+4bbWdZYJT+TN7/AGUP5/n+bYzxD4hjOP1cDLhL07m5d9222OwxmwB5TS8Fx7nXS12zoHQ7oJ+iqfwh8VMjzbxP53xK3iqtSDjNx1eGaJ7i+YCaSPbgew7MB7fNWNDyDAzZN2LhzeNkvt7Gqy0wyj/3Ad/sg6SLUyuTxuJre1ZTIVKEAOvNszNjZ+riAslC5Tv1W2qFuC1A/wC7LDIHsd+RHZBnRcwchwBktRjOYwvqDdlots3CN628b93uR6/NbX2jj/s8ZH26r7EW9Qsea3y9fPq3rSDZRaNXLY+/jJL+KvVL8DWFzZK8zZGEgb9WkhVz/DN4o5DxY4Vfz+RxdXHS1ck6m2Ou9zmuaI439RLvj75H9EFqIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIP/2Q==" alt="Dra. Leila Aqel" />
+        <div class="hero-img-accent"></div>
+        <div class="hero-img-accent2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre reveal" id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-image-col">
+      <img class="sobre-img-main" src="data:image/jpeg;base64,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b3c4u7nTdhqCQ+NHiLZ8PMPDkK/Fb2bjc9gsSslbDBVY6WOIF8hBPUXSNAa1pJ7nsAStXxi8VYuA2aNKphHZu5K6KW5G2z5IpVpJmQNmeel29yyNa1uh1acdjpKyeJXFeXc38Kcvxq5Jg6+Vs5CJ9Z8UkogFeK5HKzrJaXeYY4++hrq9O3dRzxV8GMvyR/IshgOaXqlzOWaMtirZZCa/TXkjc1of5TpAGhrnNaDrrPfsXKo7/in4jZzhcl63BxCO5hsbXZPau2cm2q6bqPeOswsd5r2jWwS3uQ0dypvlM5jMVgvtrKWPYqYawudK0hwLyGtb0juXFzg0NAJJIA7qsfFfgHOOUQvxUL+K5imakcdLJZWN0N/E2A0NkswuijIc9xa140Y9OAHp6Tfl/HbmU8P/ALADKWYtMjgBORlkhbO+NzXdZki9+J+29TXtBLXaOjpFfr/EDiLMVDknZf8AkzTvrRxivKZzKwbeww9PmBzR8Yy3L+Plk49PBgspmJcfQyJssc6SVhkAc+LW2RvMTg13USdt2G7QfMXhZnqn9rJJcdxDj9XMYplGDBY5kljHOlb1bsTMcyPbnAhpDQPdHckrF4deEufwWZyfJQ3j/HswcKcXjGY+We9FG4uDzNK+wA9w2xgbGOzWggHZToJX4f+IGXznM7fFOQcZr4jIQ42PJA1MmLrGMc8s8qUhjfLlBH3e4IBIPZSOlkKNW3UqWbleGxce5lWKSQNdM5rS9wYD3cQ1rnED4AlY8nlcbjcY7JXrkMNMFo84u20lzg1oGvUlxAAHqSAqOrQck5b4gUbtvG8phxLuUZD2WS1XsVn1qcmEMbXtLgHQtMrnAH3dPdrs7so/g8dyTF+G3DsTbpeIFXHU8PajsQY+CybUeYY6LyAQAXCAakLCP5O9b7aTRt6XyV2pjcfZyN+zFVqVYnTTzSuDWRsaCXOcT6AAEkrJBLHPCyeGRskUjQ5j2nYcCNgg/JUTax3iNcxnMMhl7XJY8tR4TWdRrUZZWV5sm+lZbP5bGe7I8SdGmt3pxadb6SPmvJ4gjnFVsv9rvtL7ZoCs0RyfZX2R5EXtJlOvL83q8/fUfM6ujp7JoX2iIooiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICw3alW9VfVu1obNeTXXFNGHsdo7Gwex7gLMiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIP/2Q==" alt="Dra. Leila Aqel" />
+      <div class="sobre-img-badge">Especialista em<br/>HOF &amp; Rejuvenescimento</div>
+    </div>
+    <div class="sobre-text-col">
+      <div class="sobre-tag">Sobre mim</div>
+      <h2 class="sobre-title">Dra. Leila Aqel</h2>
+      <p class="sobre-desc">Com formação sólida e anos de experiência dedicados à estética facial, sou referência em Harmonização Orofacial e rejuvenescimento preventivo em Santa Maria, RS.</p>
+      <p class="sobre-desc">Meu trabalho é guiado por um princípio claro: realçar a beleza natural de cada paciente, sem exageros, respeitando as proporções e a individualidade de cada rosto.</p>
+      <p class="sobre-desc">No consultório, o atendimento vai além do procedimento — é uma experiência de acolhimento, escuta e cuidado.</p>
+      <div class="sobre-stats">
+        <div class="stat"><div class="stat-num">600+</div><div class="stat-label">Procedimentos</div></div>
+        <div class="stat"><div class="stat-num">5.0</div><div class="stat-label">Nota Google</div></div>
+        <div class="stat"><div class="stat-num">34</div><div class="stat-label">Avaliações ★</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="servicos-header">
+    <div class="servicos-tag">Procedimentos</div>
+    <h2 class="servicos-title">Nossos Tratamentos</h2>
+    <p class="servicos-subtitle">Cada procedimento é personalizado para valorizar a sua beleza natural.</p>
+  </div>
+  <div class="servicos-grid">
+    <div class="srv-card"><div class="srv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3.5-7 7-7s7 3 7 7"/></svg></div><h3 class="srv-name">Toxina Botulínica</h3><p class="srv-desc">Suavização de linhas de expressão e rugas dinâmicas com aspecto natural e descansado.</p></div>
+    <div class="srv-card"><div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9z"/><path d="M12 8v8M8 12h8"/></svg></div><h3 class="srv-name">Preenchimento Facial</h3><p class="srv-desc">Ácido hialurônico para restaurar volume, contornar e definir lábios, malar e mandíbula.</p></div>
+    <div class="srv-card"><div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3 class="srv-name">Harmonização Facial</h3><p class="srv-desc">Combinação de procedimentos para equilíbrio e simetria, respeitando suas proporções naturais.</p></div>
+    <div class="srv-card"><div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 class="srv-name">Skinbooster</h3><p class="srv-desc">Hidratação profunda da pele com microinjeções de ácido hialurônico para viço e luminosidade.</p></div>
+    <div class="srv-card"><div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg></div><h3 class="srv-name">Bioestimuladores</h3><p class="srv-desc">Estímulo à produção natural de colágeno para pele mais firme com resultados progressivos.</p></div>
+    <div class="srv-card"><div class="srv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3 class="srv-name">Rejuvenescimento Preventivo</h3><p class="srv-desc">Protocolos que retardam os sinais do envelhecimento mantendo a jovialidade por mais tempo.</p></div>
+  </div>
+</section>
+
+<section class="reviews" id="depoimentos">
+  <div class="reviews-header">
+    <div class="reviews-tag">Depoimentos</div>
+    <h2 class="reviews-title">O que dizem nossas pacientes</h2>
+    <div class="reviews-google">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      5.0 — 34 avaliações no Google
+    </div>
+    <div class="reviews-stars-summary">
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28l-4.77 2.43.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28l-4.77 2.43.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28l-4.77 2.43.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28l-4.77 2.43.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28l-4.77 2.43.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+    </div>
+  </div>
+  <div class="reviews-track-wrap"><div class="reviews-track" id="revTrack"></div></div>
+</section>
+
+<section class="faq reveal" id="faq">
+  <div class="faq-header"><div class="faq-tag">Dúvidas</div><h2 class="faq-title">Perguntas Frequentes</h2></div>
+  <div class="faq-item"><button class="faq-q">Harmonização facial dói? <span class="faq-plus"></span></button><div class="faq-a"><p>Os procedimentos são realizados com anestesia local ou tópica, tornando o desconforto mínimo. A maioria das pacientes relata apenas uma leve pressão durante a aplicação.</p></div></div>
+  <div class="faq-item"><button class="faq-q">Quanto tempo dura o resultado? <span class="faq-plus"></span></button><div class="faq-a"><p>Depende do procedimento: toxina botulínica dura de 4 a 6 meses, preenchimentos de 8 a 18 meses, e bioestimuladores até 2 anos.</p></div></div>
+  <div class="faq-item"><button class="faq-q">O resultado pode ficar artificial? <span class="faq-plus"></span></button><div class="faq-a"><p>Nossa filosofia é "menos é mais". Todos os procedimentos são planejados respeitando as proporções do seu rosto. O objetivo é sempre realçar, nunca transformar.</p></div></div>
+  <div class="faq-item"><button class="faq-q">Qual a idade ideal para começar? <span class="faq-plus"></span></button><div class="faq-a"><p>O rejuvenescimento preventivo pode ser iniciado a partir dos 25-30 anos, mas cada caso é avaliado individualmente na consulta.</p></div></div>
+  <div class="faq-item"><button class="faq-q">Preciso de repouso após o procedimento? <span class="faq-plus"></span></button><div class="faq-a"><p>A maioria permite retorno às atividades no mesmo dia. Recomendamos evitar exercícios intensos e sol direto nas primeiras 24-48 horas.</p></div></div>
+  <div class="faq-item"><button class="faq-q">Os produtos são seguros? <span class="faq-plus"></span></button><div class="faq-a"><p>Utilizamos exclusivamente produtos aprovados pela ANVISA, de marcas reconhecidas mundialmente, com procedência garantida.</p></div></div>
+  <div class="faq-item"><button class="faq-q">Como funciona a primeira consulta? <span class="faq-plus"></span></button><div class="faq-a"><p>Realizamos análise facial completa, conversamos sobre seus desejos e montamos um plano personalizado. Sem compromisso de realizar procedimentos no mesmo dia.</p></div></div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="cta-inner">
+    <div class="cta-script">Agende agora</div>
+    <h2 class="cta-title">Pronta para se sentir ainda mais bonita?</h2>
+    <p class="cta-sub">Entre em contato e agende sua avaliação personalizada. O primeiro passo para realçar a sua beleza natural.</p>
+    <a href="https://wa.me/5555991422642" class="cta-btn" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agendar via WhatsApp
+    </a>
+    <div class="cta-info">
+      <div class="cta-info-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Rua Dr. Bozano, 714 — Bonfim, Santa Maria/RS</div>
+      <div class="cta-info-item"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(55) 99142-2642</div>
+    </div>
+  </div>
+</section>
+
+<footer><p>&copy; 2026 Dra. Leila Aqel — Odontologia &amp; Estética. Todos os direitos reservados.</p></footer>
+
+<script>
+const reviews=[{name:"Patrícia Guimarães",initial:"P",text:"A Doutora é maravilhosa. Atenciosa, tira todas as dúvidas, passa confiança. Estou em tratamento dental e facial, e ela sempre me dá suporte quando preciso. Atendimento ótimo da Natalia na recepção. Indico super!"},{name:"Gilmara Paiva",initial:"G",text:"Experiência maravilhosa! Uma doutora super carismática e muito profissional! Nela a gente pode confiar e ficar tranquila, pois os resultados vão além do esperado! Me conquistou desde a primeira consulta."},{name:"Mariana S.",initial:"M",text:"Profissional incrível! Fiz harmonização facial e o resultado ficou super natural, exatamente como eu queria. Ela explica cada etapa e transmite muita segurança. Recomendo de olhos fechados!"},{name:"Ana Carolina R.",initial:"A",text:"Melhor profissional da região! Fiz botox e preenchimento labial. O resultado ficou lindo e natural. A Dra. Leila tem um olhar clínico diferenciado, sabe o que cada rosto precisa."},{name:"Fernanda L.",initial:"F",text:"Consultório lindo, equipe muito atenciosa e a Dra. Leila é simplesmente a melhor! Fiz bioestimulador de colágeno e estou amando o resultado. A pele fica com uma qualidade incrível."}];
+const star='<svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28l-4.77 2.43.91-5.32L2.27 6.62l5.34-.78z"/></svg>';
+const gIcon='<svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>';
+function mc(r){return`<div class="rev-card"><div class="rev-stars">${star.repeat(5)}</div><p class="rev-text">"${r.text}"</p><div class="rev-author"><div class="rev-avatar">${r.initial}</div><div><div class="rev-name">${r.name}</div><div class="rev-source">${gIcon} Google Reviews</div></div></div></div>`}
+document.getElementById('revTrack').innerHTML=[...reviews,...reviews,...reviews].map(mc).join('');
+document.querySelectorAll('.faq-q').forEach(b=>{b.addEventListener('click',()=>{const i=b.parentElement,w=i.classList.contains('open');document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));if(!w)i.classList.add('open')})});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60)});
+</script>
+</body>
+</html>
